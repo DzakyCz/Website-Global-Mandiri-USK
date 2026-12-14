@@ -4,15 +4,15 @@ export const newsItems = [
     date: '28 January 2026',
     category: 'Company Update, Partnership',
     title: 'PT GMU Partners With Vocational Schools to Turn Assets Into Economic Independence',
-    desc: 'Banda Aceh, Serambi – Through PT Global Mandiri USK, Universitas Syiah Kuala (USK) has entered into a collaboration with vocational high schools (SMK) in Banda Aceh to optimise the management of educational assets. The partnership aims to strengthen the PTNBH business ecosystem while encouraging economic independence built on vocational education.',
+    desc: 'Banda Aceh, Serambi – Through PT Global Mandiri USK, Syiah Kuala University (USK) has entered into a collaboration with vocational high schools (SMK) in Banda Aceh to optimise the management of educational assets. The partnership aims to strengthen the PTNBH business ecosystem while encouraging economic independence built on vocational education.',
     image: '/Images/berita/28 jan 2026.webp',
     article: {
       headline: 'USK Strengthens Its PTNBH Business Ecosystem Through a PT GMU and Vocational School Collaboration',
-      lead: 'Banda Aceh, Serambi – Through PT Global Mandiri USK, Universitas Syiah Kuala (USK) has entered into a collaboration with vocational high schools (SMK) in Banda Aceh to optimise the management of educational assets. The partnership aims to strengthen the PTNBH business ecosystem while encouraging economic independence built on vocational education.',
+      lead: 'Banda Aceh, Serambi – Through PT Global Mandiri USK, Syiah Kuala University (USK) has entered into a collaboration with vocational high schools (SMK) in Banda Aceh to optimise the management of educational assets. The partnership aims to strengthen the PTNBH business ecosystem while encouraging economic independence built on vocational education.',
       body: [
         {
           type: 'paragraph',
-          text: 'Universitas Syiah Kuala (USK) continues to strengthen its role as a State University with Legal Entity Status (PTNBH) in building regional economic independence through an integrated business ecosystem. One of those strategic steps takes the form of a collaboration between PT Global Mandiri USK and vocational high schools in Banda Aceh to manage educational assets productively and sustainably.',
+          text: 'Syiah Kuala University (USK) continues to strengthen its role as a State University with Legal Entity Status (PTNBH) in building regional economic independence through an integrated business ecosystem. One of those strategic steps takes the form of a collaboration between PT Global Mandiri USK and vocational high schools in Banda Aceh to manage educational assets productively and sustainably.',
         },
         {
           type: 'paragraph',
@@ -52,11 +52,11 @@ export const newsItems = [
     date: '10 January 2026',
     category: 'Company Update, Business',
     title: 'PT Global Mandiri USK Records Asset Growth of More Than 300%',
-    desc: 'Banda Aceh, USK – PT Global Mandiri USK has recorded asset growth of more than 300% since its founding and is preparing further business expansion to increase its contribution to Universitas Syiah Kuala.',
+    desc: 'Banda Aceh, USK – PT Global Mandiri USK has recorded asset growth of more than 300% since its founding and is preparing further business expansion to increase its contribution to Syiah Kuala University.',
     image: '/Images/berita/10 jan 2026.jpg',
     article: {
       headline: 'PT Global Mandiri USK Records Asset Growth of More Than 300 Percent',
-      lead: 'Banda Aceh, USK – PT Global Mandiri USK has recorded asset growth of more than 300 percent since its founding and is preparing further business expansion to increase its contribution to Universitas Syiah Kuala.',
+      lead: 'Banda Aceh, USK – PT Global Mandiri USK has recorded asset growth of more than 300 percent since its founding and is preparing further business expansion to increase its contribution to Syiah Kuala University.',
       body: [
         {
           type: 'paragraph',
@@ -120,19 +120,19 @@ export const newsItems = [
     date: '22 November 2025',
     category: 'Company Update, Business',
     title: 'USK Leads Patchouli Downstreaming, Defending 90% of the Global Market',
-    desc: 'Banda Aceh, USK – Universitas Syiah Kuala (USK) is strengthening Indonesia’s position in the world patchouli oil market, aiming to hold on to 90% of global supply by accelerating downstream processing, research and industry collaboration.',
+    desc: 'Banda Aceh, USK – Syiah Kuala University (USK) is strengthening Indonesia’s position in the world patchouli oil market, aiming to hold on to 90% of global supply by accelerating downstream processing, research and industry collaboration.',
     image: '/Images/berita/22 nov 2025 2.jpg',
     article: {
       headline: 'USK Leads Patchouli Downstreaming, Defending 90% of the Global Market',
-      lead: 'Banda Aceh, USK – Universitas Syiah Kuala (USK) is strengthening Indonesia’s position in the world patchouli oil market, aiming to hold on to 90% of global supply by accelerating downstream processing, research and industry collaboration.',
+      lead: 'Banda Aceh, USK – Syiah Kuala University (USK) is strengthening Indonesia’s position in the world patchouli oil market, aiming to hold on to 90% of global supply by accelerating downstream processing, research and industry collaboration.',
       body: [
         {
           type: 'paragraph',
-          text: 'Universitas Syiah Kuala (USK) has again underlined its role in developing a leading national commodity by presenting its upstream-to-downstream innovations in the patchouli industry at the 2025 Indonesian Higher Education Summit Conference (KPPTI), organised by the Ministry of Higher Education, Science and Technology.',
+          text: 'Syiah Kuala University (USK) has again underlined its role in developing a leading national commodity by presenting its upstream-to-downstream innovations in the patchouli industry at the 2025 Indonesian Higher Education Summit Conference (KPPTI), organised by the Ministry of Higher Education, Science and Technology.',
         },
         {
           type: 'paragraph',
-          text: 'The prestigious three-day event, held at Universitas Negeri Surabaya (Unesa) from 19 to 21 November 2025, became a stage for USK to demonstrate campus research with broad economic impact.',
+          text: 'The prestigious three-day event, held at State University of Surabaya (Unesa) from 19 to 21 November 2025, became a stage for USK to demonstrate campus research with broad economic impact.',
         },
         {
           type: 'paragraph',
@@ -282,7 +282,7 @@ export const newsItems = [
         },
         {
           type: 'paragraph',
-          text: 'Other speakers included Fadillah Hanum (Good Forest Indonesia), Prof. D Noraznawati Ismail (Universiti Malaysia Terengganu), Prof. Syarifah Nurjanah (Universitas Padjadjaran), Dr Aswandi (National Research and Innovation Agency, BRIN) and Dr Ratna Mulyani (Atsiri Research Center, PUIPT USK).',
+          text: 'Other speakers included Fadillah Hanum (Good Forest Indonesia), Prof. D Noraznawati Ismail (Universiti Malaysia Terengganu), Prof. Syarifah Nurjanah (Padjadjaran University), Dr Aswandi (National Research and Innovation Agency, BRIN) and Dr Ratna Mulyani (Atsiri Research Center, PUIPT USK).',
         },
         {
           type: 'quote',
@@ -319,15 +319,15 @@ export const newsItems = [
     date: '24 March 2025',
     category: 'Partnership',
     title: 'Banda Aceh City Government and USK Launch the Indonesian City of Perfume Initiative',
-    desc: 'Banda Aceh, USK – The Banda Aceh City Government and Universitas Syiah Kuala (USK) have launched a programme to establish Banda Aceh as Indonesia’s City of Perfume, built on patchouli downstreaming and a stronger regional creative economy.',
+    desc: 'Banda Aceh, USK – The Banda Aceh City Government and Syiah Kuala University (USK) have launched a programme to establish Banda Aceh as Indonesia’s City of Perfume, built on patchouli downstreaming and a stronger regional creative economy.',
     image: '/Images/berita/24 mar 2025.jpeg',
     article: {
       headline: 'Banda Aceh City Government and USK Launch the Indonesian City of Perfume Initiative',
-      lead: 'Banda Aceh, USK – The Banda Aceh City Government and Universitas Syiah Kuala (USK) have launched a programme to establish Banda Aceh as Indonesia’s City of Perfume, built on patchouli downstreaming and a stronger regional creative economy.',
+      lead: 'Banda Aceh, USK – The Banda Aceh City Government and Syiah Kuala University (USK) have launched a programme to establish Banda Aceh as Indonesia’s City of Perfume, built on patchouli downstreaming and a stronger regional creative economy.',
       body: [
         {
           type: 'paragraph',
-          text: 'The Banda Aceh City Government and Universitas Syiah Kuala have agreed to launch a programme establishing Banda Aceh as Indonesia’s City of Perfume. The agreement emerged from a meeting between Mayor of Banda Aceh Illiza Sa’aduddin Djamal and USK Rector Prof. Marwan at the USK Senate Hall in Banda Aceh on 22 March 2025.',
+          text: 'The Banda Aceh City Government and Syiah Kuala University have agreed to launch a programme establishing Banda Aceh as Indonesia’s City of Perfume. The agreement emerged from a meeting between Mayor of Banda Aceh Illiza Sa’aduddin Djamal and USK Rector Prof. Marwan at the USK Senate Hall in Banda Aceh on 22 March 2025.',
         },
         {
           type: 'paragraph',
@@ -389,15 +389,15 @@ export const newsItems = [
     date: '30 December 2024',
     category: 'Company Update, Business',
     title: 'Strengthening Business Independence, USK Launches PT Global Mandiri USK',
-    desc: 'BANDA ACEH – Universitas Syiah Kuala has officially established PT Global Mandiri USK as a business entity expected to serve as a vehicle for business development, stronger partnerships, and the professional and sustainable optimisation of campus potential and assets.',
+    desc: 'BANDA ACEH – Syiah Kuala University has officially established PT Global Mandiri USK as a business entity expected to serve as a vehicle for business development, stronger partnerships, and the professional and sustainable optimisation of campus potential and assets.',
     image: '/Images/berita/30 des 2024.jpeg',
     article: {
       headline: 'Strengthening Business Independence, USK Launches PT Global Mandiri USK',
-      lead: 'BANDA ACEH – Universitas Syiah Kuala has officially established PT Global Mandiri USK as a business entity expected to serve as a vehicle for business development, stronger partnerships, and the professional and sustainable optimisation of campus potential and assets.',
+      lead: 'BANDA ACEH – Syiah Kuala University has officially established PT Global Mandiri USK as a business entity expected to serve as a vehicle for business development, stronger partnerships, and the professional and sustainable optimisation of campus potential and assets.',
       body: [
         {
           type: 'paragraph',
-          text: 'Universitas Syiah Kuala (USK) has officially established PT Global Mandiri USK as a business entity expected to serve as a vehicle for business development, stronger partnerships and business innovation integrated with the campus ecosystem.',
+          text: 'Syiah Kuala University (USK) has officially established PT Global Mandiri USK as a business entity expected to serve as a vehicle for business development, stronger partnerships and business innovation integrated with the campus ecosystem.',
         },
         {
           type: 'paragraph',
@@ -405,7 +405,7 @@ export const newsItems = [
         },
         {
           type: 'paragraph',
-          text: 'In the ownership structure, Universitas Syiah Kuala holds a majority stake of 95 percent, with the remaining 5 percent held by Kopefta USK. The composition reflects USK’s leading role as controlling shareholder and setter of company policy, while still involving internal campus bodies in strengthening the institution and growing the business.',
+          text: 'In the ownership structure, Syiah Kuala University holds a majority stake of 95 percent, with the remaining 5 percent held by Kopefta USK. The composition reflects USK’s leading role as controlling shareholder and setter of company policy, while still involving internal campus bodies in strengthening the institution and growing the business.',
         },
         {
           type: 'paragraph',

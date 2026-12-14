@@ -237,12 +237,13 @@ img {
 .language-toggle {
   display: inline-flex;
   align-items: center;
-  padding: 4px 9px;
+  gap: 7px;
+  padding: 5px 12px 5px 8px;
   border: 1px solid transparent;
   border-radius: 999px;
   color: var(--bmu-navy);
   background: none;
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 1.3px;
   text-decoration: none;
@@ -254,6 +255,15 @@ img {
 .language-toggle:focus-visible {
   border-color: var(--bmu-text-blue);
   color: var(--bmu-text-blue);
+}
+
+.language-flag {
+  display: block;
+  width: 23px;
+  height: 15.5px;
+  flex: none;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(10, 47, 87, 0.18);
 }
 
 .menu-toggle {
@@ -4797,7 +4807,14 @@ img {
   }
 
   .language-toggle {
-    font-size: 9px;
+    gap: 6px;
+    padding: 4px 10px 4px 7px;
+    font-size: 11px;
+  }
+
+  .language-flag {
+    width: 20px;
+    height: 13.5px;
   }
 
   .header-actions {

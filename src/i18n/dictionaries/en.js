@@ -7,7 +7,7 @@ const en = {
   meta: {
     home: {
       title: 'PT Global Mandiri USK',
-      description: 'PT Global Mandiri USK supports the innovative and sustainable business development of Universitas Syiah Kuala.',
+      description: 'PT Global Mandiri USK supports the innovative and sustainable business development of Syiah Kuala University.',
     },
     about: {
       title: 'About Us | PT Global Mandiri USK',
@@ -59,7 +59,7 @@ const en = {
   about: {
     eyebrow: 'ABOUT US',
     title: 'Company Profile',
-    paragraph1: '**PT Global Mandiri USK** was founded to represent the transformation of Universitas Syiah Kuala into a State University with Legal Entity Status (PTNBH). Built on a spirit of innovation and self-reliance, the company serves as the holding entity that manages the university’s strategic business units.',
+    paragraph1: '**PT Global Mandiri USK** was founded to represent the transformation of Syiah Kuala University into a State University with Legal Entity Status (PTNBH). Built on a spirit of innovation and self-reliance, the company serves as the holding entity that manages the university’s strategic business units.',
     paragraph2: 'We believe that the synergy between academic excellence and business will create real impact for society. Our commitment is to deliver professional, innovative, customer-oriented solutions while strengthening Indonesia’s education-based entrepreneurial ecosystem.',
     more: 'More About Us',
     caption: 'Global Mandiri USK',
@@ -119,13 +119,13 @@ const en = {
     eyebrow: 'STRATEGIC DIRECTION',
     title: 'Vision & Mission',
     visionLabel: 'VISION',
-    visionText: 'To be a professional, independent, and competitive company owned by **Universitas Syiah Kuala** that contributes to the university’s financial independence.',
+    visionText: 'To be a professional, independent, and competitive company owned by **Syiah Kuala University** that contributes to the university’s financial independence.',
     missions: [
       'Manage internal and external business opportunities professionally',
       'Drive efficiency in USK’s procurement and operational services',
       'Develop products based on research, innovation, and Aceh’s local potential',
       'Build partnerships with government, state-owned enterprises, the private sector, and industry',
-      'Grow the economic contribution made to Universitas Syiah Kuala',
+      'Grow the economic contribution made to Syiah Kuala University',
     ],
   },
 
@@ -165,7 +165,7 @@ const en = {
         phase: 'FOUNDATION',
         title: 'The Roots of Independence and Innovation',
         tag: 'BPBU ESTABLISHED',
-        description: 'The strategic effort by **Universitas Syiah Kuala (USK)** to strengthen its financial independence began with the establishment of the **University Business Development Agency (BPBU)** through Rector’s Decree No. 1374/UN11/KPT/2018. BPBU became the first foundation for managing the university’s business potential in a focused way, optimising assets, and building strategic partnership opportunities.',
+        description: 'The strategic effort by **Syiah Kuala University (USK)** to strengthen its financial independence began with the establishment of the **University Business Development Agency (BPBU)** through Rector’s Decree No. 1374/UN11/KPT/2018. BPBU became the first foundation for managing the university’s business potential in a focused way, optimising assets, and building strategic partnership opportunities.',
         reference: 'RECTOR’S DECREE\u00a0 No. 1374/UN11/KPT/2018',
       },
       {
@@ -188,14 +188,14 @@ const en = {
   sectorProfile: {
     eyebrow: 'BUSINESS LINES',
     title: 'Room for Contribution & Collaboration',
-    text: '**PT Global Mandiri USK** manages a range of strategic business units as part of its commitment to supporting the independence of Universitas Syiah Kuala. Every business line is developed on the principles of professionalism, innovation, good governance, and sustainability, so that it delivers real contributions to the university, the business world, and society at large.',
+    text: '**PT Global Mandiri USK** manages a range of strategic business units as part of its commitment to supporting the independence of Syiah Kuala University. Every business line is developed on the principles of professionalism, innovation, good governance, and sustainability, so that it delivers real contributions to the university, the business world, and society at large.',
     imageAlt: 'A PT Global Mandiri USK presentation',
   },
 
   sectors: {
     eyebrow: 'BUSINESS PORTFOLIO',
     title: 'OUR STRATEGIC BUSINESS LINES',
-    intro: 'A range of business lines developed to support the potential and independence of Universitas Syiah Kuala.',
+    intro: 'A range of business lines developed to support the potential and independence of Syiah Kuala University.',
     searchLabel: 'Search business lines',
     searchPlaceholder: 'For example: Patchouli, Digital Printing...',
     filter: 'Filter',
