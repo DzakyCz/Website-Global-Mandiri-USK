@@ -5,7 +5,9 @@ const nextConfig: NextConfig = {
     inlineCss: true,
   },
   images: {
-    qualities: [70, 75],
+    // 70 dan 85 dipakai eksplisit di komponen; 75 adalah default next/image
+    // untuk <Image> yang tidak menyetel quality.
+    qualities: [70, 75, 85],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 480],
     localPatterns: [
       {
