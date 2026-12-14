@@ -4,6 +4,8 @@ import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { jobCategories, jobs } from '../data/jobs';
 import ArrowIcon from './icons/ArrowIcon';
+import { useLanguage } from '../i18n/LanguageProvider';
+import { format } from '../i18n/format';
 
 function SearchIcon() {
   return (
@@ -58,6 +60,7 @@ function SpinnerIcon() {
 }
 
 export default function Karir() {
+  const { lang, t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [isCategoryOpen, setIsCategoryOpen] = useState(false);
@@ -97,19 +100,19 @@ export default function Karir() {
     }, 600);
   };
 
-  const query = searchQuery.trim().toLocaleLowerCase('id');
+  const query = searchQuery.trim().toLocaleLowerCase(lang);
   const visibleJobs = useMemo(
     () => jobs.filter((job) =>
       (selectedCategory === null || job.category === selectedCategory)
       && (query === ''
-        || job.title.toLocaleLowerCase('id').includes(query)
-        || job.category.toLocaleLowerCase('id').includes(query))
+        || job.title.toLocaleLowerCase(lang).includes(query)
+        || job.category.toLocaleLowerCase(lang).includes(query))
     ),
-    [query, selectedCategory]
+    [lang, query, selectedCategory]
   );
 
   return (
-    <section className="job-search-section" aria-label="Pencarian lowongan Global Mandiri USK">
+    <section className="job-search-section" aria-label={t.careers.sectionAria}>
       <div className="section-shell">
         <div className="job-search-bar">
           <div className="job-search-bar-media" aria-hidden="true">
@@ -130,8 +133,8 @@ export default function Karir() {
                 type="search"
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder="Cari posisi, mis. Administration"
-                aria-label="Cari posisi"
+                placeholder={t.careers.searchPlaceholder}
+                aria-label={t.careers.searchAria}
               />
               <div className="job-search-category" ref={categoryRef}>
                 <button
@@ -139,7 +142,7 @@ export default function Karir() {
                   className="job-search-category-toggle"
                   aria-haspopup="listbox"
                   aria-expanded={isCategoryOpen}
-                  aria-label={selectedCategory ? `Kategori: ${selectedCategory}` : 'Pilih kategori'}
+                  aria-label={selectedCategory ? format(t.careers.categoryAria, { category: selectedCategory }) : t.careers.chooseCategory}
                   onClick={() => setIsCategoryOpen((open) => !open)}
                 >
                   <ChevronDownIcon />
@@ -158,7 +161,7 @@ export default function Karir() {
                           setIsCategoryOpen(false);
                         }}
                       >
-                        Semua kategori
+                        {t.careers.allCategories}
                       </button>
                     </li>
                     {jobCategories.map((category) => (
@@ -191,10 +194,10 @@ export default function Karir() {
               {isSearching ? (
                 <>
                   <SpinnerIcon />
-                  Mencari...
+                  {t.careers.searching}
                 </>
               ) : (
-                'Cari Posisi'
+                t.careers.submit
               )}
             </button>
           </form>
@@ -203,7 +206,7 @@ export default function Karir() {
         {hasSearched && (
         <div className="job-results">
           <div className="job-results-heading">
-            <h3>Hasil Pencarian</h3>
+            <h3>{t.careers.resultsTitle}</h3>
             <span className="job-results-count" aria-live="polite">{visibleJobs.length}</span>
           </div>
 
@@ -220,7 +223,7 @@ export default function Karir() {
                     </div>
                   </div>
                   <a className="text-link" href={job.href} target="_blank" rel="noopener noreferrer">
-                    Lamar<span><ArrowIcon direction="up-right" /></span>
+                    {t.careers.apply}<span><ArrowIcon direction="up-right" /></span>
                   </a>
                 </article>
               ))}
@@ -228,17 +231,14 @@ export default function Karir() {
           ) : (
             <div className="job-empty-state" role="status">
               <span className="job-empty-icon"><SearchIcon /></span>
-              <h3>Belum ada posisi tersedia</h3>
-              <p>
-                Belum ada lowongan yang dibuka di sini. Anda tetap bisa menitipkan lamaran agar
-                dipertimbangkan lebih dulu saat posisi terbuka.
-              </p>
+              <h3>{t.careers.emptyTitle}</h3>
+              <p>{t.careers.emptyText}</p>
               <a
                 className="job-empty-cta"
                 href="mailto:globalmandiri@usk.ac.id?subject=Lamaran%20Umum%20-%20Talent%20Pool%20GMU"
               >
                 <PersonPlusIcon />
-                Kirim Lamaran Umum
+                {t.careers.generalApplication}
                 <ArrowRightIcon />
               </a>
             </div>
@@ -248,19 +248,16 @@ export default function Karir() {
 
         <div className="job-talent-pool">
           <div className="job-talent-pool-content">
-            <span className="job-talent-pool-badge"><SparkleIcon /> Talent Pool GMU</span>
-            <h2>Belum ada posisi yang cocok?</h2>
-            <p>
-              Kirim data diri dan dokumen Anda sekarang. Tim HR akan menyimpannya dan menghubungi Anda
-              saat posisi yang sesuai terbuka.
-            </p>
+            <span className="job-talent-pool-badge"><SparkleIcon /> {t.careers.talentPoolBadge}</span>
+            <h2>{t.careers.talentPoolTitle}</h2>
+            <p>{t.careers.talentPoolText}</p>
           </div>
           <a
             className="job-talent-pool-cta"
             href="mailto:globalmandiri@usk.ac.id?subject=Lamaran%20Umum%20-%20Talent%20Pool%20GMU"
           >
             <PersonPlusIcon />
-            Kirim Lamaran Umum
+            {t.careers.generalApplication}
             <ArrowRightIcon />
           </a>
         </div>

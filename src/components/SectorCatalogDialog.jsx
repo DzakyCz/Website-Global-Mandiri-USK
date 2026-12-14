@@ -2,10 +2,14 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import { useLanguage } from '../i18n/LanguageProvider';
+import { format } from '../i18n/format';
 
 export default function SectorCatalogDialog({ catalog, onClose }) {
   const dialogRef = useRef(null);
   const [currentPage, setCurrentPage] = useState(0);
+  const { t } = useLanguage();
+  const copy = t.sectors.catalog;
 
   // Induk memberi key per katalog, jadi komponen ini selalu terpasang ulang
   // dalam keadaan bersih dan halaman tidak perlu direset di sini.
@@ -56,12 +60,12 @@ export default function SectorCatalogDialog({ catalog, onClose }) {
             className="sector-product-dialog-close"
             type="button"
             onClick={() => dialogRef.current?.close()}
-            aria-label={`Tutup detail ${name}`}
+            aria-label={format(copy.close, { name })}
           >
             ×
           </button>
         </div>
-        <div className="sector-product-dialog-carousel" aria-label={`Carousel katalog ${name}`}>
+        <div className="sector-product-dialog-carousel" aria-label={format(copy.carouselAria, { name })}>
           <div className="sector-product-dialog-frame">
             <div
               className="sector-product-dialog-track"
@@ -73,7 +77,7 @@ export default function SectorCatalogDialog({ catalog, onClose }) {
                   <Image
                     className="sector-product-dialog-page"
                     src={src}
-                    alt={`Halaman ${page} katalog ${name}`}
+                    alt={format(copy.pageAlt, { page, name })}
                     fill
                     sizes="(max-width: 760px) 100vw, 900px"
                     priority={page === 1}
@@ -84,7 +88,7 @@ export default function SectorCatalogDialog({ catalog, onClose }) {
             <button
               className="sector-product-dialog-arrow is-previous"
               type="button"
-              aria-label="Halaman katalog sebelumnya"
+              aria-label={copy.previousPage}
               disabled={currentPage === 0}
               onClick={() => stepPage(-1)}
             >
@@ -93,20 +97,20 @@ export default function SectorCatalogDialog({ catalog, onClose }) {
             <button
               className="sector-product-dialog-arrow is-next"
               type="button"
-              aria-label="Halaman katalog berikutnya"
+              aria-label={copy.nextPage}
               disabled={currentPage === lastPage}
               onClick={() => stepPage(1)}
             >
               ›
             </button>
           </div>
-          <div className="sector-product-dialog-dots" role="group" aria-label="Pilih halaman katalog">
+          <div className="sector-product-dialog-dots" role="group" aria-label={copy.dotsAria}>
             {catalogPages.map(({ page }) => (
               <button
                 className={`sector-product-dialog-dot${currentPage === page - 1 ? ' is-active' : ''}`}
                 key={page}
                 type="button"
-                aria-label={`Buka halaman ${page}`}
+                aria-label={format(copy.openPage, { page })}
                 aria-current={currentPage === page - 1 ? 'page' : undefined}
                 onClick={() => showPage(page - 1)}
               />

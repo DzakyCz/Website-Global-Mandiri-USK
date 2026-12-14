@@ -2,8 +2,11 @@ import Link from 'next/link';
 import Image from 'next/image';
 import ProfileScrollCue from './ProfileScrollCue';
 import ArrowIcon from './icons/ArrowIcon';
+import { getDictionary } from '../i18n/server';
+import { rich } from '../i18n/format';
 
-export default function About({ isPage = false }) {
+export default async function About({ isPage = false }) {
+  const { t, href } = await getDictionary();
   const Heading = isPage ? 'h1' : 'h2';
 
   return (
@@ -13,28 +16,28 @@ export default function About({ isPage = false }) {
           <div className="about-preview-frame">
             <Image
               src={isPage ? '/Images/gmu.jpg' : '/Images/panorama-kampus-industri.jpg'}
-              alt={isPage ? 'Kegiatan presentasi PT Global Mandiri USK' : 'Kegiatan usaha PT Global Mandiri USK'}
+              alt={isPage ? t.about.imageAltPage : t.about.imageAltHome}
               width={1200}
               height={620}
               sizes="(max-width: 760px) 100vw, 50vw"
               loading={isPage ? 'eager' : 'lazy'}
               unoptimized={!isPage}
             />
-            {!isPage && <span className="preview-caption">Global Mandiri USK <span>—</span> Banda Aceh, Indonesia</span>}
+            {!isPage && <span className="preview-caption">{t.about.caption} <span>&mdash;</span> {t.about.captionPlace}</span>}
           </div>
         </div>
         <div className="about-copy">
-          <p className="eyebrow" data-reveal="rise" style={{ '--reveal-delay': '100ms' }}>TENTANG KAMI</p>
-          <Heading data-reveal="rise" style={{ '--reveal-delay': '180ms' }}>Profil Perusahaan</Heading>
+          <p className="eyebrow" data-reveal="rise" style={{ '--reveal-delay': '100ms' }}>{t.about.eyebrow}</p>
+          <Heading data-reveal="rise" style={{ '--reveal-delay': '180ms' }}>{t.about.title}</Heading>
           <p className="about-text" data-reveal="rise" style={{ '--reveal-delay': '260ms' }}>
-            <strong className="about-lead">PT Global Mandiri USK</strong> adalah perusahaan yang dibangun sebagai representasi transformasi Universitas Syiah Kuala menjadi Perguruan Tinggi Negeri Berbadan Hukum (PTNBH). Dengan semangat inovasi dan kemandirian, perusahaan ini dirancang sebagai holding untuk mengelola unit-unit bisnis strategis.
+            {rich(t.about.paragraph1, {}, 'about-lead')}
           </p>
           <p className="about-text" data-reveal="rise" style={{ '--reveal-delay': '340ms' }}>
-            Kami percaya bahwa sinergi antara keunggulan akademik dan dunia bisnis akan memberikan dampak nyata bagi kemajuan masyarakat. Komitmen kami adalah menghadirkan solusi yang profesional, inovatif, dan berorientasi pada kebutuhan pelanggan, sekaligus menjadi pilar penguatan ekosistem kewirausahaan berbasis pendidikan di Indonesia.
+            {t.about.paragraph2}
           </p>
           {!isPage && (
-            <Link href="/about" className="text-link" data-reveal="rise" style={{ '--reveal-delay': '420ms' }}>
-              More About Us <span><ArrowIcon direction="up-right" /></span>
+            <Link href={href('/about')} className="text-link" data-reveal="rise" style={{ '--reveal-delay': '420ms' }}>
+              {t.about.more} <span><ArrowIcon direction="up-right" /></span>
             </Link>
           )}
         </div>

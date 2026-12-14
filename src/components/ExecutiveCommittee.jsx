@@ -1,25 +1,21 @@
 import Image from 'next/image';
+import { getDictionary } from '../i18n/server';
+import { format } from '../i18n/format';
 
 const executives = [
-  {
-    name: 'Rizalsyah',
-    role: 'Direktur Utama',
-    image: '/Images/rizal.png?v=2',
-  },
-  {
-    name: 'Dr. Ir. Syaifullah Muhammad, ST., M.Eng',
-    role: 'Komisaris',
-    image: '/Images/syaifullah.png?v=2',
-  },
+  { name: 'Rizalsyah', role: 'president', image: '/Images/rizal.png?v=2' },
+  { name: 'Dr. Ir. Syaifullah Muhammad, ST., M.Eng', role: 'commissioner', image: '/Images/syaifullah.png?v=2' },
 ];
 
-export default function ExecutiveCommittee() {
+export default async function ExecutiveCommittee() {
+  const { t } = await getDictionary();
+
   return (
     <section className="executive-section" aria-labelledby="executive-title">
       <div className="section-shell executive-shell">
         <div className="executive-heading">
-          <p className="eyebrow" data-reveal="rise" style={{ '--reveal-delay': '0ms' }}>KEPEMIMPINAN</p>
-          <h2 id="executive-title" data-reveal="rise" style={{ '--reveal-delay': '100ms' }}>Komite Eksekutif</h2>
+          <p className="eyebrow" data-reveal="rise" style={{ '--reveal-delay': '0ms' }}>{t.executives.eyebrow}</p>
+          <h2 id="executive-title" data-reveal="rise" style={{ '--reveal-delay': '100ms' }}>{t.executives.title}</h2>
           <span className="heading-rule" data-reveal="rise" style={{ '--reveal-delay': '160ms' }} />
         </div>
         <div className="executive-grid">
@@ -33,7 +29,7 @@ export default function ExecutiveCommittee() {
               <div className="executive-portrait">
                 <Image
                   src={executive.image}
-                  alt={`Foto ${executive.name}`}
+                  alt={format(t.executives.photoAlt, { name: executive.name })}
                   width={516}
                   height={652}
                   sizes="(max-width: 760px) 72vw, 32vw"
@@ -41,7 +37,7 @@ export default function ExecutiveCommittee() {
                 />
               </div>
               <h3>{executive.name}</h3>
-              <p>{executive.role}</p>
+              <p>{t.executives.roles[executive.role]}</p>
             </article>
           ))}
         </div>

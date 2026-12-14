@@ -1,8 +1,11 @@
 'use client';
 
 import ArrowIcon from './icons/ArrowIcon';
+import { useLanguage } from '../i18n/LanguageProvider';
 
 export default function HeroScrollCue() {
+  const { t } = useLanguage();
+
   return (
     <a
       href="#about"
@@ -15,7 +18,7 @@ export default function HeroScrollCue() {
         about.scrollIntoView();
       }}
     >
-      <span className="scroll-mark"><ArrowIcon direction="down" /></span><span>Scroll to explore</span>
+      <span className="scroll-mark"><ArrowIcon direction="down" /></span><span>{t.hero.scroll}</span>
     </a>
   );
 }

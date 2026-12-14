@@ -1,7 +1,11 @@
 import Image from 'next/image';
 import ProfileScrollCue from './ProfileScrollCue';
+import { getDictionary } from '../i18n/server';
+import { rich } from '../i18n/format';
 
-export default function SectorProfile() {
+export default async function SectorProfile() {
+  const { t } = await getDictionary();
+
   return (
     <section className="sector-profile-section" aria-labelledby="sector-profile-title">
       <div className="section-shell sector-profile-shell">
@@ -9,7 +13,7 @@ export default function SectorProfile() {
           <div className="sector-profile-frame">
             <Image
               src="/Images/gmu.jpg"
-              alt="Kegiatan presentasi PT Global Mandiri USK"
+              alt={t.sectorProfile.imageAlt}
               width={1200}
               height={620}
               sizes="(max-width: 760px) 100vw, 55vw"
@@ -18,10 +22,10 @@ export default function SectorProfile() {
           </div>
         </div>
         <div className="sector-profile-copy">
-          <p className="eyebrow" data-reveal="rise">BIDANG USAHA</p>
-          <h2 id="sector-profile-title" data-reveal="rise">Ruang Kontribusi & Kolaborasi</h2>
+          <p className="eyebrow" data-reveal="rise">{t.sectorProfile.eyebrow}</p>
+          <h2 id="sector-profile-title" data-reveal="rise">{t.sectorProfile.title}</h2>
           <p className="sector-profile-text" data-reveal="rise">
-            <strong>PT Global Mandiri USK</strong>  mengelola berbagai unit usaha strategis sebagai bagian dari komitmen dalam mendukung kemandirian Universitas Syiah Kuala. Setiap lini usaha dikembangkan dengan prinsip profesionalisme, inovasi, tata kelola yang baik, dan keberlanjutan, sehingga mampu memberikan kontribusi nyata bagi universitas, dunia usaha, dan masyarakat secara luas.
+            {rich(t.sectorProfile.text)}
           </p>
         </div>
         <ProfileScrollCue />

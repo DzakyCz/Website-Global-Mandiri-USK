@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { geoOrthographic, geoPath, geoGraticule, geoDistance, geoInterpolate } from 'd3-geo';
 import { select } from 'd3-selection';
 import { feature, mesh } from 'topojson-client';
+import { useLanguage } from '../i18n/LanguageProvider';
 
 const SIZE = 320;
 const CX = SIZE / 2;
@@ -14,12 +15,13 @@ const SPIN = 0.12;
 const FRICTION = 0.88;
 const DEFAULT_ROTATE = [-102, 0];
 
-const CITIES = [
-  { lon: 95.32, lat: 5.55, label: 'Aceh', origin: true },
-  { lon: 103.82, lat: 1.35, label: 'Singapura', origin: false },
-  { lon: 55.27, lat: 25.2, label: 'Dubai', origin: false },
-  { lon: 4.48, lat: 51.92, label: 'Rotterdam', origin: false },
-  { lon: 6.92, lat: 43.66, label: 'Grasse', origin: false },
+// Label kota diambil dari kamus bahasa saat render.
+const CITY_POINTS = [
+  { key: 'aceh', lon: 95.32, lat: 5.55, origin: true },
+  { key: 'singapore', lon: 103.82, lat: 1.35, origin: false },
+  { key: 'dubai', lon: 55.27, lat: 25.2, origin: false },
+  { key: 'rotterdam', lon: 4.48, lat: 51.92, origin: false },
+  { key: 'grasse', lon: 6.92, lat: 43.66, origin: false },
 ];
 
 const ROUTES = [
@@ -50,6 +52,12 @@ function loadWorldData() {
 }
 
 export default function ExportGlobe({ active }) {
+  const { t } = useLanguage();
+  const globe = t.sectors.nilam.globe;
+  const CITIES = useMemo(
+    () => CITY_POINTS.map((city) => ({ ...city, label: globe.points[city.key] })),
+    [globe]
+  );
   const wrapRef = useRef(null);
   const svgRef = useRef(null);
   const planeRef = useRef(null);
@@ -238,7 +246,7 @@ export default function ExportGlobe({ active }) {
     return () => {
       svg.selectAll('*').remove();
     };
-  }, []);
+  }, [CITIES]);
 
   useEffect(() => {
     if (!active || !elementsRef.current) return undefined;
@@ -397,15 +405,12 @@ export default function ExportGlobe({ active }) {
     <div className="ne-globe-col">
       <div className="ne-globe-wrap" ref={wrapRef}>
         <div className="ne-globe-shadow" />
-        <svg className="ne-globe-svg" ref={svgRef} viewBox={`0 0 ${SIZE} ${SIZE}`} aria-label="Globe jalur ekspor minyak nilam Aceh" />
+        <svg className="ne-globe-svg" ref={svgRef} viewBox={`0 0 ${SIZE} ${SIZE}`} aria-label={globe.aria} />
         <div className="ne-plane" ref={planeRef}>✈</div>
       </div>
-      <div className="ne-drag-hint" ref={dragHintRef}>⟳ Geser untuk memutar</div>
+      <div className="ne-drag-hint" ref={dragHintRef}>{globe.dragHint}</div>
       <div className="ne-destinations">
-        <span>Aceh</span>
-        <span>Singapura</span>
-        <span>Dubai</span>
-        <span>Eropa</span>
+        {globe.legend.map((place) => <span key={place}>{place}</span>)}
       </div>
     </div>
   );

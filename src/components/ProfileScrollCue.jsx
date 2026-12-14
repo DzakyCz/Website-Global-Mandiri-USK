@@ -2,9 +2,11 @@
 
 import { useEffect, useRef } from 'react';
 import ArrowIcon from './icons/ArrowIcon';
+import { useLanguage } from '../i18n/LanguageProvider';
 
 export default function ProfileScrollCue() {
   const cueRef = useRef(null);
+  const { t } = useLanguage();
 
   useEffect(() => {
     const cue = cueRef.current;
@@ -35,7 +37,7 @@ export default function ProfileScrollCue() {
         <path className="profile-scroll-line" pathLength="1000" d="M0 10H986" />
         <path className="profile-scroll-star" d="m989 0 3 7 8 3-8 3-3 7-3-7-8-3 8-3z" />
       </svg>
-      <p>Scroll untuk melihat lebih banyak <span aria-hidden="true"><ArrowIcon direction="down" /></span></p>
+      <p>{t.scrollCue} <span aria-hidden="true"><ArrowIcon direction="down" /></span></p>
     </div>
   );
 }

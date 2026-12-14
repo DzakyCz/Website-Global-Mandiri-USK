@@ -1,27 +1,8 @@
 import CollaborationCarousel from './CollaborationCarousel';
+import { getDictionary } from '../i18n/server';
+import { rich } from '../i18n/format';
 
-const missions = [
-  {
-    icon: 'bars',
-    text: 'Mengelola peluang bisnis internal dan eksternal secara profesional',
-  },
-  {
-    icon: 'gear',
-    text: 'Mendorong efisiensi belanja dan layanan operasional USK',
-  },
-  {
-    icon: 'people',
-    text: 'Mengembangkan produk berbasis riset, inovasi, dan potensi lokal Aceh',
-  },
-  {
-    icon: 'briefcase',
-    text: 'Membangun kerja sama dengan pemerintah, BUMN, swasta, dan dunia industri',
-  },
-  {
-    icon: 'leaf',
-    text: 'Mengembangkan kontribusi ekonomi kepada Universitas Syiah Kuala',
-  },
-];
+const missionIcons = ['bars', 'gear', 'people', 'briefcase', 'leaf'];
 
 const iconPaths = {
   bars: <><path d="M3 13h3v7H3zM10 8h3v12h-3zM17 3h3v17h-3z" /></>,
@@ -54,25 +35,25 @@ function Icon({ name }) {
   );
 }
 
-export default function VisionMission() {
+export default async function VisionMission() {
+  const { t } = await getDictionary();
+  const missions = t.vision.missions.map((text, index) => ({ text, icon: missionIcons[index] }));
+
   return (
     <section className="vision-mission-section" aria-labelledby="vision-mission-title">
       <div className="section-shell vision-mission-shell">
         <header className="vision-mission-heading">
-          <p className="eyebrow" data-reveal="rise" style={{ '--reveal-delay': '0ms' }}>ARAH STRATEGIS</p>
-          <h2 id="vision-mission-title" data-reveal="rise" style={{ '--reveal-delay': '120ms' }}>Visi &amp; Misi</h2>
+          <p className="eyebrow" data-reveal="rise" style={{ '--reveal-delay': '0ms' }}>{t.vision.eyebrow}</p>
+          <h2 id="vision-mission-title" data-reveal="rise" style={{ '--reveal-delay': '120ms' }}>{t.vision.title}</h2>
           <span className="heading-rule" data-reveal="rise" style={{ '--reveal-delay': '180ms' }} />
         </header>
         <div className="vision-mission-layout">
           <article className="vision-card" data-reveal="rise" style={{ '--reveal-delay': '240ms' }}>
             <div className="vision-card-title">
               <span className="vision-icon"><Icon name="target" /></span>
-              <h2>VISI</h2>
+              <h2>{t.vision.visionLabel}</h2>
             </div>
-            <p>
-              Menjadi perusahaan milik <strong>Universitas Syiah Kuala</strong> yang profesional, mandiri,
-              berdaya saing, dan berkontribusi terhadap kemandirian finansial universitas.
-            </p>
+            <p>{rich(t.vision.visionText)}</p>
           </article>
           <div className="mission-content">
             <div className="mission-grid">

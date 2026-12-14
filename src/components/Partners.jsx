@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef } from 'react';
+import { useLanguage } from '../i18n/LanguageProvider';
 
 const partners = [
   '1.png', '2.png', '3.png', '4.png', '5.png', '6.png', '7.png', '8.png', '9.png',
@@ -11,6 +12,7 @@ const partners = [
 const MAX_BOOST = 0.5;
 
 function LogoTrack({ reverse = false }) {
+  const { t } = useLanguage();
   const logoOrder = reverse ? [...partners].reverse() : partners;
 
   return (
@@ -19,7 +21,7 @@ function LogoTrack({ reverse = false }) {
         <div className="partner-track-group" key={copy} aria-hidden={copy === 1}>
           {logoOrder.map((fileName, index) => (
             <div className="partner-logo" key={`${copy}-${fileName}`}>
-              <Image src={`/Images/mitra/${fileName}`} alt={copy === 0 ? `Mitra strategis ${index + 1}` : ''} width={180} height={100} quality={70} loading="lazy" />
+              <Image src={`/Images/mitra/${fileName}`} alt={copy === 0 ? `${t.partners.alt} ${index + 1}` : ''} width={180} height={100} quality={70} loading="lazy" />
             </div>
           ))}
         </div>

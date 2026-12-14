@@ -1,47 +1,58 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import HomeLink from '../../../components/HomeLink';
-import ShareButtons from '../../../components/ShareButtons';
-import ArrowIcon from '../../../components/icons/ArrowIcon';
-import { newsItems } from '../../../data/news';
+import HomeLink from '../../../../components/HomeLink';
+import ShareButtons from '../../../../components/ShareButtons';
+import ArrowIcon from '../../../../components/icons/ArrowIcon';
+import { findNewsItem, getNewsItems, getNewsSlugs } from '../../../../data/news';
+import { getDictionary } from '../../../../i18n/server';
+import { localePath } from '../../../../i18n/config';
+import { format } from '../../../../i18n/format';
 
+// Slug sama untuk semua bahasa, jadi daftarnya tidak bergantung pada params.lang.
 export function generateStaticParams() {
-  return newsItems
-    .filter((item) => item.slug)
-    .map((item) => ({ slug: item.slug }));
+  return getNewsSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const item = newsItems.find((entry) => entry.slug === slug);
+  const { lang } = await getDictionary();
+  const item = findNewsItem(lang, slug);
   if (!item?.article) return {};
 
   return {
     title: `${item.article.headline} | PT Global Mandiri USK`,
     description: item.desc,
+    alternates: {
+      languages: {
+        id: localePath('id', `/kabar/${slug}`),
+        en: localePath('en', `/kabar/${slug}`),
+        'x-default': localePath('id', `/kabar/${slug}`),
+      },
+    },
   };
 }
 
 export default async function KabarArticlePage({ params }) {
   const { slug } = await params;
-  const item = newsItems.find((entry) => entry.slug === slug);
+  const { lang, t, href } = await getDictionary();
+  const item = findNewsItem(lang, slug);
   if (!item?.article) notFound();
 
   const { article } = item;
-  const relatedItems = newsItems.filter((entry) => entry !== item);
+  const relatedItems = getNewsItems(lang).filter((entry) => entry.slug !== item.slug);
 
   return (
     <section className="article-section">
       <div className="section-shell article-shell">
-        <Link href="/kabar" className="article-back">
-          <span aria-hidden="true"><ArrowIcon direction="left" /></span> Kembali
+        <Link href={href('/kabar')} className="article-back">
+          <span aria-hidden="true"><ArrowIcon direction="left" /></span> {t.article.back}
         </Link>
 
         <nav className="about-breadcrumb article-breadcrumb" aria-label="Breadcrumb">
-          <HomeLink>BERANDA</HomeLink>
+          <HomeLink>{t.nav.breadcrumbHome}</HomeLink>
           <span aria-hidden="true">/</span>
-          <Link href="/kabar">KABAR</Link>
+          <Link href={href('/kabar')}>{t.article.breadcrumb}</Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page">{item.title}</span>
         </nav>
@@ -94,7 +105,7 @@ export default async function KabarArticlePage({ params }) {
             {article.source && (
               <div className="article-source" data-reveal="rise" style={{ '--reveal-delay': '340ms' }}>
                 <p>
-                  Sumber: {article.source.name} &ndash; artikel berjudul &ldquo;{article.source.articleTitle}&rdquo;
+                  {format(t.article.source, { name: article.source.name, title: article.source.articleTitle })}
                 </p>
                 <Link
                   href={article.source.url}
@@ -102,7 +113,7 @@ export default async function KabarArticlePage({ params }) {
                   rel="noopener noreferrer"
                   className="article-source-button"
                 >
-                  Buka Artikel Sumber <span aria-hidden="true"><ArrowIcon direction="up-right" /></span>
+                  {t.article.openSource} <span aria-hidden="true"><ArrowIcon direction="up-right" /></span>
                 </Link>
               </div>
             )}
@@ -112,14 +123,14 @@ export default async function KabarArticlePage({ params }) {
             </div>
           </div>
 
-          <aside className="article-sidebar" aria-label="Kabar lainnya">
-            <p className="article-sidebar-heading" data-reveal="rise" style={{ '--reveal-delay': '240ms' }}>Kabar Lainnya</p>
+          <aside className="article-sidebar" aria-label={t.article.sidebarAria}>
+            <p className="article-sidebar-heading" data-reveal="rise" style={{ '--reveal-delay': '240ms' }}>{t.article.sidebarHeading}</p>
             <div className="article-sidebar-list">
               {relatedItems.map((related, index) => {
-                const href = related.slug ? `/kabar/${related.slug}` : related.href;
+                const relatedHref = related.slug ? href(`/kabar/${related.slug}`) : related.href;
                 return (
                   <Link
-                    href={href}
+                    href={relatedHref}
                     className="article-related-card"
                     key={related.title}
                     data-reveal="rise"

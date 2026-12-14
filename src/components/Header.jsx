@@ -4,25 +4,32 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import HomeLink from './HomeLink';
+import LanguageSwitcher from './LanguageSwitcher';
+import { useLanguage } from '../i18n/LanguageProvider';
+import { stripLocale } from '../i18n/config';
 
 export default function Header() {
   const pathname = usePathname();
+  const { t, href } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navItems = [
-    ['01', 'Beranda', '/'],
-    ['02', 'Tentang', '/about'],
-    ['03', 'Bidang', '/bidang'],
-    ['04', 'Kabar', '/kabar'],
-    ['05', 'Karir', '/karir'],
+    ['01', t.nav.home, '/'],
+    ['02', t.nav.about, '/about'],
+    ['03', t.nav.sectors, '/bidang'],
+    ['04', t.nav.news, '/kabar'],
+    ['05', t.nav.careers, '/karir'],
   ];
 
-  const isExternalHref = (href) => href.startsWith('http');
+  const isExternalHref = (target) => target.startsWith('http');
 
-  const isNavItemActive = (href) => {
-    if (isExternalHref(href)) return false;
-    const routePath = href.split('#')[0] || '/';
-    return routePath === pathname && (routePath !== '/' || href === '/');
+  // Bandingkan tanpa prefiks bahasa supaya tautan aktif tetap benar di /en.
+  const currentPath = stripLocale(pathname || '/');
+
+  const isNavItemActive = (target) => {
+    if (isExternalHref(target)) return false;
+    const routePath = target.split('#')[0] || '/';
+    return routePath === currentPath && (routePath !== '/' || target === '/');
   };
 
   useEffect(() => {
@@ -60,30 +67,31 @@ export default function Header() {
     <>
       <header className={`site-header ${isScrolled ? 'is-scrolled' : ''}`}>
         <div className="header-inner">
-          <HomeLink className="brand" aria-label="PT Global Mandiri USK, beranda">
+          <HomeLink className="brand" aria-label={t.nav.brandAria}>
             <Image src="/Images/Logo.png?v=2" alt="Global Mandiri USK" width={224} height={54} quality={70} priority />
           </HomeLink>
           <nav className="header-nav">
-            {navItems.map(([number, label, href]) => {
-              const className = `header-nav-link${isNavItemActive(href) ? ' is-active' : ''}`;
-              if (href === '/') {
+            {navItems.map(([number, label, target]) => {
+              const className = `header-nav-link${isNavItemActive(target) ? ' is-active' : ''}`;
+              if (target === '/') {
                 return <HomeLink className={className} key={number}>{label}</HomeLink>;
               }
-              if (isExternalHref(href)) {
+              if (isExternalHref(target)) {
                 return (
-                  <a className={className} href={href} key={number} target="_blank" rel="noopener noreferrer">
+                  <a className={className} href={target} key={number} target="_blank" rel="noopener noreferrer">
                     {label}
                   </a>
                 );
               }
-              return <Link className={className} href={href} key={number}>{label}</Link>;
+              return <Link className={className} href={href(target)} key={number}>{label}</Link>;
             })}
           </nav>
           <div className="header-actions">
+            <LanguageSwitcher />
             <button
               className={`menu-toggle${isMenuOpen ? ' is-open' : ''}`}
               type="button"
-              aria-label={isMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+              aria-label={isMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-navigation"
               onClick={() => setIsMenuOpen((open) => !open)}
@@ -102,14 +110,14 @@ export default function Header() {
             if (event.target === event.currentTarget) setIsMenuOpen(false);
           }}
         >
-          <nav className="menu-panel" id="mobile-navigation" aria-label="Navigasi mobile">
-            <p className="menu-kicker">Navigasi</p>
-            {navItems.map(([number, label, href]) => {
-              const className = `menu-link${isNavItemActive(href) ? ' is-active' : ''}`;
-              return isExternalHref(href) ? (
+          <nav className="menu-panel" id="mobile-navigation" aria-label={t.nav.mobileNavAria}>
+            <p className="menu-kicker">{t.nav.kicker}</p>
+            {navItems.map(([number, label, target]) => {
+              const className = `menu-link${isNavItemActive(target) ? ' is-active' : ''}`;
+              return isExternalHref(target) ? (
                 <a
                   className={className}
-                  href={href}
+                  href={target}
                   key={number}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -121,7 +129,7 @@ export default function Header() {
               ) : (
                 <Link
                   className={className}
-                  href={href}
+                  href={href(target)}
                   key={number}
                   onClick={() => setIsMenuOpen(false)}
                 >

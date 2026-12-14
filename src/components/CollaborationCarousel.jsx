@@ -3,35 +3,23 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import ArrowIcon from './icons/ArrowIcon';
+import { useLanguage } from '../i18n/LanguageProvider';
 
-const collaborations = [
-  {
-    image: '/Images/Perangkat Medis.jpg',
-    title: 'Kerja sama operasional dengan Crown (perangkat medis).',
-  },
-  {
-    image: '/Images/kolaborasi strategis/minyak nilam.png',
-    title: 'Kemitraan dengan PEMA (minyak nilam).',
-  },
-  {
-    image: '/Images/kolaborasi strategis/elektronik.png',
-    title: 'Kolaborasi dengan Panasonic (elektronik).',
-  },
-  {
-    image: '/Images/kolaborasi strategis/konsultan nilam.png',
-    title: 'Kerja sama dengan PT LARAS (konsultan nilam).',
-  },
-  {
-    image: '/Images/kolaborasi strategis/outsourcing.png',
-    title: 'ARAINS (outsourcing layanan pelanggan & keamanan).',
-  },
-  {
-    image: '/Images/kolaborasi strategis/aldzama.png',
-    title: 'PT Aldzama Industrial Services (Mining, Oil & Gas).',
-  },
+const collaborationImages = [
+  '/Images/Perangkat Medis.jpg',
+  '/Images/kolaborasi strategis/minyak nilam.png',
+  '/Images/kolaborasi strategis/elektronik.png',
+  '/Images/kolaborasi strategis/konsultan nilam.png',
+  '/Images/kolaborasi strategis/outsourcing.png',
+  '/Images/kolaborasi strategis/aldzama.png',
 ];
 
 export default function CollaborationCarousel() {
+  const { t } = useLanguage();
+  const collaborations = collaborationImages.map((image, index) => ({
+    image,
+    title: t.collaboration.items[index],
+  }));
   const trackRef = useRef(null);
   const animationRef = useRef(null);
   const [canScroll, setCanScroll] = useState({ previous: false, next: true });
@@ -135,15 +123,15 @@ export default function CollaborationCarousel() {
     <section className="collaboration-section" aria-labelledby="collaboration-title">
       <div className="collaboration-heading" data-reveal="rise">
         <div>
-          <p className="eyebrow">SINERGI &amp; KOLABORASI</p>
-          <h2 id="collaboration-title">Kolaborasi Strategis</h2>
+          <p className="eyebrow">{t.collaboration.eyebrow}</p>
+          <h2 id="collaboration-title">{t.collaboration.title}</h2>
           <span className="heading-rule" />
         </div>
       </div>
-      <p className="collaboration-swipe-hint">Geser ke samping untuk melihat lainnya <span aria-hidden="true"><ArrowIcon direction="right" /></span></p>
+      <p className="collaboration-swipe-hint">{t.collaboration.swipeHint} <span aria-hidden="true"><ArrowIcon direction="right" /></span></p>
       <div className="collaboration-carousel">
-        <div className="collaboration-controls collaboration-controls-previous" aria-label="Kontrol carousel kolaborasi" hidden={!canScroll.previous}>
-          <button type="button" aria-label="Kolaborasi sebelumnya" onClick={() => moveCarousel(-1)}>
+        <div className="collaboration-controls collaboration-controls-previous" aria-label={t.collaboration.controlsAria} hidden={!canScroll.previous}>
+          <button type="button" aria-label={t.collaboration.previous} onClick={() => moveCarousel(-1)}>
             <span aria-hidden="true"><ArrowIcon direction="left" /></span>
           </button>
         </div>
@@ -151,7 +139,7 @@ export default function CollaborationCarousel() {
           className="collaboration-track"
           ref={trackRef}
           role="region"
-          aria-label="Daftar kolaborasi strategis; geser ke samping untuk melihat lainnya"
+          aria-label={t.collaboration.trackAria}
           tabIndex={0}
           onScroll={updateControls}
           onPointerDown={stopScrollAnimation}
@@ -178,8 +166,8 @@ export default function CollaborationCarousel() {
             </article>
           ))}
         </div>
-        <div className="collaboration-controls collaboration-controls-next" aria-label="Kontrol carousel kolaborasi" hidden={!canScroll.next}>
-          <button type="button" aria-label="Kolaborasi berikutnya" onClick={() => moveCarousel(1)}>
+        <div className="collaboration-controls collaboration-controls-next" aria-label={t.collaboration.controlsAria} hidden={!canScroll.next}>
+          <button type="button" aria-label={t.collaboration.next} onClick={() => moveCarousel(1)}>
             <span aria-hidden="true"><ArrowIcon direction="right" /></span>
           </button>
         </div>

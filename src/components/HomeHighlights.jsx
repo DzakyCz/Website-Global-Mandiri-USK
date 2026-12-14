@@ -1,23 +1,25 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import ArrowIcon from './icons/ArrowIcon';
+import { getDictionary } from '../i18n/server';
 
-const highlights = [
-  {
-    id: 'career',
-    number: '01',
-    eyebrow: 'GROW WITH US',
-    title: 'Karier di Global Mandiri USK',
-    description: 'Temukan berbagai peluang untuk bertumbuh dan berkarya bersama kami. Jadilah bagian dari sinergi PT Global Mandiri USK dalam menciptakan inovasi yang berkelanjutan.',
-    action: 'Jelajahi Karier',
-    href: '/karir',
-    image: '/Images/jelajahi karir.jpeg',
-  },
-];
+export default async function HomeHighlights() {
+  const { t, href } = await getDictionary();
 
-export default function HomeHighlights() {
+  const highlights = [
+    {
+      id: 'career',
+      eyebrow: t.highlights.career.eyebrow,
+      title: t.highlights.career.title,
+      description: t.highlights.career.description,
+      action: t.highlights.career.action,
+      href: href('/karir'),
+      image: '/Images/jelajahi karir.jpeg',
+    },
+  ];
+
   return (
-    <section className="highlights-section" aria-label="Karier, tata kelola, dan tanggung jawab sosial">
+    <section className="highlights-section" aria-label={t.highlights.sectionAria}>
       {highlights.map((item, index) => (
         <article
           id={item.id}

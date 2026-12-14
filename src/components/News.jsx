@@ -3,25 +3,26 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
-import { newsItems } from '../data/news';
 import ArrowIcon from './icons/ArrowIcon';
+import { useLanguage } from '../i18n/LanguageProvider';
+import { format } from '../i18n/format';
 
-const newsCategories = ['Update Perusahaan', 'Kerja Sama', 'Bisnis', 'Berita'];
 const PAGE_SIZE = 5;
 const HOME_PREVIEW_SIZE = 3;
 // Sama dengan scroll-padding-top pada html di site.css
 const HEADER_OFFSET = 92;
 
-export default function News({ isPage = false }) {
+export default function News({ isPage = false, items = [] }) {
+  const { lang, t, href } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const pageChangedByUser = useRef(false);
 
   const visibleNewsItems = selectedCategory
-    ? newsItems.filter((item) =>
-        item.category.toLocaleLowerCase('id').includes(selectedCategory.toLocaleLowerCase('id'))
+    ? items.filter((item) =>
+        item.category.toLocaleLowerCase(lang).includes(selectedCategory.toLocaleLowerCase(lang))
       )
-    : newsItems;
+    : items;
 
   const totalPages = Math.max(1, Math.ceil(visibleNewsItems.length / PAGE_SIZE));
   const page = Math.min(currentPage, totalPages);
@@ -56,25 +57,25 @@ export default function News({ isPage = false }) {
       <div className="section-shell">
         {isPage ? (
           <div className="section-heading">
-            <p className="eyebrow" data-reveal="rise" style={{ '--reveal-delay': '0ms' }}>KABAR KAMI</p>
-            <h2 data-reveal="rise" style={{ '--reveal-delay': '100ms' }}>BERITA TERBARU</h2>
+            <p className="eyebrow" data-reveal="rise" style={{ '--reveal-delay': '0ms' }}>{t.news.eyebrow}</p>
+            <h2 data-reveal="rise" style={{ '--reveal-delay': '100ms' }}>{t.news.title}</h2>
             <span className="heading-rule" data-reveal="rise" style={{ '--reveal-delay': '160ms' }} />
             <p className="news-page-intro" data-reveal="rise" style={{ '--reveal-delay': '200ms' }}>
-              Kumpulan kabar dan perkembangan terbaru seputar PT Global Mandiri USK.
+              {t.news.intro}
             </p>
           </div>
         ) : (
           <div className="news-heading">
             <div>
-              <p className="eyebrow" data-reveal="rise" style={{ '--reveal-delay': '0ms' }}>KABAR KAMI</p>
-              <h2 data-reveal="rise" style={{ '--reveal-delay': '100ms' }}>BERITA TERBARU</h2>
+              <p className="eyebrow" data-reveal="rise" style={{ '--reveal-delay': '0ms' }}>{t.news.eyebrow}</p>
+              <h2 data-reveal="rise" style={{ '--reveal-delay': '100ms' }}>{t.news.title}</h2>
             </div>
-            <Link href="/kabar" className="text-link" data-reveal="rise" style={{ '--reveal-delay': '200ms' }}>Lihat Semua <span><ArrowIcon direction="up-right" /></span></Link>
+            <Link href={href('/kabar')} className="text-link" data-reveal="rise" style={{ '--reveal-delay': '200ms' }}>{t.news.viewAll} <span><ArrowIcon direction="up-right" /></span></Link>
           </div>
         )}
         {isPage && (
           <div className="news-filter" data-reveal="rise" style={{ '--reveal-delay': '240ms' }}>
-            <p className="news-filter-label" id="news-filter-label">Filter kategori</p>
+            <p className="news-filter-label" id="news-filter-label">{t.news.filterLabel}</p>
             <div className="news-filter-list" role="group" aria-labelledby="news-filter-label">
               <button
                 type="button"
@@ -82,9 +83,9 @@ export default function News({ isPage = false }) {
                 aria-pressed={selectedCategory === null}
                 onClick={() => selectCategory(null)}
               >
-                Semua
+                {t.news.allCategories}
               </button>
-              {newsCategories.map((category) => (
+              {t.news.categories.map((category) => (
                 <button
                   type="button"
                   key={category}
@@ -101,10 +102,10 @@ export default function News({ isPage = false }) {
         {pagedNewsItems.length > 0 ? (
           <div className="news-featured">
             {pagedNewsItems.map((item, index) => {
-              const href = item.slug ? `/kabar/${item.slug}` : item.href;
+              const itemHref = item.slug ? href(`/kabar/${item.slug}`) : item.href;
               return (
                 <article className="news-card" key={item.title} data-reveal="rise" style={{ '--reveal-delay': `${300 + index * 120}ms` }}>
-                  <Link href={href} className="news-image">
+                  <Link href={itemHref} className="news-image">
                     <Image
                       src={item.image}
                       alt={item.title}
@@ -116,28 +117,28 @@ export default function News({ isPage = false }) {
                     />
                   </Link>
                   <div className="news-meta"><span>{item.date}</span><span>{item.category}</span></div>
-                  <h3><Link href={href}>{item.title}</Link></h3>
+                  <h3><Link href={itemHref}>{item.title}</Link></h3>
                   <p>{item.desc}</p>
-                  <Link href={href} className="news-read-more">Baca Selengkapnya <span><ArrowIcon direction="up-right" /></span></Link>
+                  <Link href={itemHref} className="news-read-more">{t.news.readMore} <span><ArrowIcon direction="up-right" /></span></Link>
                 </article>
               );
             })}
           </div>
         ) : (
           <p className="news-filter-empty" role="status">
-            Tidak ada kabar untuk kategori “{selectedCategory}”.
+            {format(t.news.empty, { category: selectedCategory })}
           </p>
         )}
         {isPage && totalPages > 1 && (
-          <nav className="news-pagination" aria-label="Navigasi halaman kabar">
+          <nav className="news-pagination" aria-label={t.news.paginationAria}>
             <button
               type="button"
               className="news-pagination-nav"
               onClick={() => goToPage(page - 1)}
               disabled={page === 1}
-              aria-label="Halaman sebelumnya"
+              aria-label={t.news.previousPage}
             >
-              <span aria-hidden="true"><ArrowIcon direction="left" /></span> <span className="news-pagination-nav-label">Sebelumnya</span>
+              <span aria-hidden="true"><ArrowIcon direction="left" /></span> <span className="news-pagination-nav-label">{t.news.previous}</span>
             </button>
             <div className="news-pagination-pages">
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNumber) => (
@@ -157,9 +158,9 @@ export default function News({ isPage = false }) {
               className="news-pagination-nav"
               onClick={() => goToPage(page + 1)}
               disabled={page === totalPages}
-              aria-label="Halaman selanjutnya"
+              aria-label={t.news.nextPage}
             >
-              <span className="news-pagination-nav-label">Selanjutnya</span> <span aria-hidden="true"><ArrowIcon direction="right" /></span>
+              <span className="news-pagination-nav-label">{t.news.next}</span> <span aria-hidden="true"><ArrowIcon direction="right" /></span>
             </button>
           </nav>
         )}

@@ -1,14 +1,17 @@
 import HeroScrollCue from './HeroScrollCue';
+import { getDictionary } from '../i18n/server';
 
-export default function Hero() {
+export default async function Hero() {
+  const { t } = await getDictionary();
+
   return (
     <section id="home" className="hero">
       <div className="hero-image" aria-hidden="true" />
       <div className="hero-wash" aria-hidden="true" />
       <div className="hero-content">
-        <p className="hero-eyebrow" data-reveal="rise">HOLDING COMPANY OF SYIAH KUALA UNIVERSITY</p>
+        <p className="hero-eyebrow" data-reveal="rise">{t.hero.eyebrow}</p>
         <h1>PT GLOBAL<br />MANDIRI USK</h1>
-        <p className="hero-slogan" data-reveal="rise">TOGERTHER WE GROW, TOGETHER WE SHINE</p>
+        <p className="hero-slogan" data-reveal="rise">{t.hero.slogan}</p>
         <HeroScrollCue />
       </div>
     </section>

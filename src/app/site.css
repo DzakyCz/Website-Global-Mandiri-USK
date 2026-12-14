@@ -30,6 +30,7 @@ h6,
 .hero-eyebrow,
 .hero-slogan,
 .menu-kicker,
+.language-toggle,
 .preview-caption,
 .history-tag,
 .text-link,
@@ -231,6 +232,28 @@ img {
 
 .header-nav-link.is-active::after {
   transform: scaleX(1);
+}
+
+.language-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--bmu-navy);
+  background: none;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.language-toggle:hover,
+.language-toggle:focus-visible {
+  border-color: var(--bmu-text-blue);
+  color: var(--bmu-text-blue);
 }
 
 .menu-toggle {
@@ -2280,7 +2303,8 @@ img {
   margin: 0; font-family: var(--font-heading), sans-serif;
   font-size: clamp(22px, 2.8vw, 30px); line-height: 1.12; letter-spacing: -0.02em;
 }
-.ne-hero-slide h3 em { color: #ffbc23; font-style: normal; }
+.ne-hero-slide h3 em,
+.ne-hero-slide h3 strong { color: #ffbc23; font-style: normal; font-weight: inherit; }
 .ne-hero-slide p { font-size: 13.5px; line-height: 1.75; color: #c6d9f5; margin: 14px 0 0; max-width: 46ch; }
 .ne-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .ne-chip {
@@ -4770,6 +4794,10 @@ img {
 
   .hero h1 {
     font-size: 37px;
+  }
+
+  .language-toggle {
+    font-size: 9px;
   }
 
   .header-actions {
